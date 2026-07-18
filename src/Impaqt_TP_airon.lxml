@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="SJIS"?>
+<editor>
+  <instruction type="normal" section="cat_plugin">
+  
+  <condition>
+  <karelvar prog="IPL_IMPAQT_PneumagiQ_Cfg"
+            name="PQ_ModelSel"
+            value="1,2,3,4"/>
+  </condition>
+
+    <iconfile>aironicon.png</iconfile>
+    <icontext>{{Impaqt_dict.gripper_airon}}</icontext>
+    <program>IPL_IMPAQT_PNEUMAGIQ_AIRON.pc</program>
+    <detail>
+      <title>{{Impaqt_dict.gripper_airon_title}}</title>
+      <src>Impaqt_TP_pqActuate.stm</src>
+      <init func="dropAdvInstData" param="3,1,10,0,'pneumagiQ Function'"></init>
+      <disp>dispAdvInstData</disp>
+    </detail>
+  </instruction>
+</editor>

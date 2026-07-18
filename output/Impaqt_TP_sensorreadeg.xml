@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="SJIS"?>
+<editor>
+  <instruction type="normal" section="cat_plugin">
+    <iconfile>sensorstatusicon.png</iconfile>
+    <icontext><![CDATA[SENSOR<br/>STATUS]]></icontext>
+    <program>IPL_IMPAQT_PNEUMAGIQ_SENSORREAD.pc</program>
+    <detail>
+      <title>Sensors Status</title>
+      <src>Impaqt_TP_pqStatus.stm</src>
+      <init func="dropAdvInstData" param="4,0.1,10,0,'pneumagiQ Function'"></init>
+      <disp>dispAdvInstData</disp>
+    </detail>
+  </instruction>
+</editor>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="<!-- #echo var={_CHARSET} -->">
+    <link rel="stylesheet" href="/frh/ihmi/ihmicomponentstyl.css" />
+    <link rel="stylesheet" type="text/css" href="/frh/ihmi/ihmicomponentfrm.css" />
+    <title>Impaqt PneumagiQ Control</title>
+    <style type="text/css">
+    .titlename {
+      position: fixed;
+      top: 10px;
+    }
+    .labelTitle {
+      font-size: 22px;
+      text-decoration: underline;
+      margin: 0px 0px 0px 20px;
+      background-color: #e1e7ec;
+      z-index: 10;
+    }
+    #sampleImageA {
+      position: absolute;
+      top: 90px;
+      left: 560px;
+    }
+    #sampleImageA img {
+  	display: inline-block;
+  	vertical-align: top;
+  	margin-bottom: 2px; /* optional space between images */
+	}
+    #sampleImageB {
+      position: absolute;
+      top: 10px;
+      left: 620px;
+    }
+      #sampleImageC {
+      position: absolute;
+      top: 10px;
+      left: 450px;
+    }
+    .formLine1 {
+      margin: 30px 0 0 20px;
+      min-width: 650px;
+      font-size: 20px;
+      padding-left: 12px;
+      padding-right: 10px;
+    }
+    .formLine2 {
+      margin: 40px 0 0 20px;
+      width: 450px;
+      font-size: 20px;
+      padding-left: 12px;
+      padding-right: 10px;
+      margin-left: 30px;
+    }
+    .content {
+      z-index: 40;
+      position: absolute;
+      height: 100%;
+      width: calc(100% - 9px);
+      top:0;
+      left:0;
+      display:inline-block;
+      text-align: left;
+      flex-wrap:wrap;
+      overflow-x:hidden;
+      overflow-y:scroll;
+      user-select: none;
+    }
+    .gripButton {
+		font-size: 25px;
+		margin-top: 2px;
+		margin-bottom: 2px;
+		margin-right: 0px;
+		margin-left: 0px;
+		letter-spacing: 5px;
+		text-align: center;       /* Center text horizontally */
+		justify-content: center;  /* Center vertically in flexbox layout (if supported) */
+		align-items: center;
+		display: flex;
+		flex-direction: column;   /* Stack image on top, text below */
+	   	}
+ 	.listtool {
+	    width: 500px;     
+	    height: 80px;      
+	    display: flex;
+	    flex-direction: column;
+    }
+    .gripButton img {
+		 width: 70px;
+		 height: auto;
+	}
+    .buttonRow{
+		display: flex;
+		gap: 30px;
+		flex-direction: row;
+		margin-bottom: 30px;
+    }
+    .statusRow{
+		display: flex;
+		gap: 10px;
+		flex-direction: row;
+		align-items: center; 
+    }
+    </style>
+  </head>
+  <body>
+    <div class="content">
+					<div id="labelTitle" class="labelTitle titlename"	>
+						<label id="label1"></label>
+					</div>
+					<div id="sampleImageA">
+						<img src="impaqt_product.png" width="208px">
+					</div>
+					<div id="sampleImageB">
+						<img src="impaqt_logo.png" width="150px">
+					</div>
+					<div id="sampleImageC">
+						<img src="impaqt_pq_logo.png" width="150px">
+					</div>
+						<div class="formLine1">
+							<div id="ToolFunc" class="list-select touch listtool list-select-horizontal">
+    <ul>
+							<li class="list-select-option" data-value="5" tabindex="0" ><div class="list-select-option-left"><ins class="list-select-mark ihmicomponent-large-radiomark-off"></ins></div><div class="list-select-option-right">Sensor Status</div></li>
+    </ul>
+    <div class="clearfix hide"></div>
+  </div>
+										<div class ="buttonRow">
+										<button id="button_A" class="button touch gripButton" style="width: 200px;height: 140px;">
+    <img id="button_A.imageleft" src="busy.png" style="vertical-align: middle;"><span id="button_A.text" class="button-text button-text-fixed-width">AUTO UPDATE</span><!--
+  --></button>
+										<button id="button_B" class="button touch gripButton" style="width: 200px;height: 140px;">
+    <img id="button_B.imageleft" src="busy.png" style="vertical-align: middle;"><span id="button_B.text" class="button-text button-text-fixed-width">MANUAL UPDATE</span><!--
+  --></button>
+										</div>
+										<div class ="statusRow">
+												<label for="DigitalOutAdr">1P:</label>
+												<span id="DigitalOutAdr" class="textbox touch">
+    <input type="text" id="DigitalOutAdr.textbox" class="numeric" style="width: 60px;"></input>
+  </span>
+												<label for="DigitalOutAdr">1Q:</label>
+												<span id="DigitalOutAdr2" class="textbox touch">
+    <input type="text" id="DigitalOutAdr2.textbox" class="numeric" style="width: 60px;"></input>
+  </span>
+												<label for="DigitalOutAdr">2P</label>
+												<span id="DigitalOutAdr3" class="textbox touch">
+    <input type="text" id="DigitalOutAdr3.textbox" class="numeric" style="width: 60px;"></input>
+  </span>
+												<label for="DigitalOutAdr">2Q</label>
+												<span id="DigitalOutAdr4" class="textbox touch">
+    <input type="text" id="DigitalOutAdr4.textbox" class="numeric" style="width: 60px;"></input>
+  </span>
+										</div>
+						</div>
+     </div>
+   <script>
+      var karel_name = "IPL_IMPAQT_PneumagiQ_Cfg";
+   	  var isToggling = false;
+   	  var intervalId = null;
+   	  var DigitalAdr = 101; 
+   	  var toolFunction =0;
+   	/*   
+   	const btn1 = document.getElementById("button_A");
+const img1 = btn1.querySelector("#img1");
+img1.style.visibility = "hidden";
+const btn2 = document.getElementById("button_B");
+const img2 = btn2.querySelector("#img2");
+img2.style.visibility = "hidden";
+   	 */  
+	    function dropAdvInstData(argStr) {
+	      if(argStr.length === 0) {
+	        return false;
+	      }
+	      var params = argStr.split(",");
+	      toolFunction = params[0];
+	      document.getElementById("ToolFunc").refresh(null, toolFunction, false);
+	      top.ihmi_getVar(karel_name, "DigitalOutAdr", initArgParam4);
+	      parent.setInstructionParam(toolFunction+",0.1,10,1,'PneumagiQ operation'");
+		} 	   
+	     function initArgParam4(prog_name, var_name, type_code, valStr) {
+	   		 DigitalAdr= parseInt(valStr);
+	         document.getElementById(var_name).refresh(valStr, false);
+		     document.getElementById("DigitalOutAdr2").refresh((DigitalAdr+1).toString(), false);
+		     document.getElementById("DigitalOutAdr3").refresh((DigitalAdr+2).toString(), false);
+		     document.getElementById("DigitalOutAdr4").refresh((DigitalAdr+3).toString(), false);
+		 }
+	    function dispAdvInstData(argStr) {
+	      if(argStr.length === 0) {
+	        return false;
+	      }
+	      var params = argStr.split(",");
+	      toolFunction = params[0];
+	      document.getElementById("ToolFunc").refresh(null, toolFunction, false);
+	      top.ihmi_getVar(karel_name, "DigitalOutAdr", initArgParam4);
+	   //   document.getElementById("button_A").refresh;
+	      document.getElementById("button_B").refresh;
+	      document.getElementById("ToolFunc").disabled = true;
+	  //    document.getElementById("button_A").setCallback(testGripper);
+	      document.getElementById("button_B").setCallback(testGripper);
+	      document.getElementById("button_A").style.display = "none";
+	      return true;
+	      }
+function gripper_1(id) {
+      if(id == "button_A") {
+       const btn = document.getElementById("button_A");
+	   const img = btn.querySelector("img");
+	    isToggling = !isToggling;
+        if (isToggling) {
+		    intervalId = setInterval(function () {
+		        img.style.visibility = (img.style.visibility === "hidden") ? "visible" : "hidden";
+		        if  (img.style.visibility === "visible"){
+		        prg_req.open("GET", "/KARELCMD/ipl_impaqt_pneumagiq_SensorRead", true);
+			      prg_req.send();
+			    getIOStatus();
+		        }
+		      }, 1000); // Toggle every 1 second
+		     } else {
+		    clearInterval(intervalId);
+		      img.style.visibility = "hidden"; // Reset to visible
+		  }
+      }
+      else if(id == "button_B") {
+       if (isToggling==false) {
+      	const btn = document.getElementById("button_B");
+	  	const img = btn.querySelector("img");
+	    //This function is executed when the button_B is pressed.
+	      var prg_req = new XMLHttpRequest();
+	      prg_req.open("GET", "/KARELCMD/ipl_impaqt_pneumagiq_SensorRead", true);
+	      prg_req.send();
+		 getIOStatus();
+				 img.style.visibility = "visible";
+				     setTimeout(function () {
+						    img.style.visibility = "hidden";
+						    }, 500); 
+      }
+      }
+    }
+ function getIOStatus(){
+ 		top.ihmi_iovalrd ( "2",DigitalAdr,updateIOstatus,"DigitalOutAdr");   
+		top.ihmi_iovalrd ( "2",DigitalAdr+1,updateIOstatus,"DigitalOutAdr2");   
+		top.ihmi_iovalrd ( "2",DigitalAdr+2,updateIOstatus,"DigitalOutAdr3");   
+		top.ihmi_iovalrd ( "2",DigitalAdr+3,updateIOstatus,"DigitalOutAdr4");   
+ }
+function updateIOstatus(iotype, indexx, valsstr, addr) {
+				if (valsstr === "1") {
+		    	changeColor(1,addr); 
+		   	 	} else {
+		   		changeColor(0,addr);        
+		   		} 
+			} 
+		function changeColor(state,addr){
+		if (state==1){
+		var coloR1 = "#0071BC";
+	    var coloR2 = "white";
+	    }else
+	    {
+	    var coloR1 = "white";
+	    var coloR2 = "black";
+		}
+			const ihmiTextbox = document.getElementById(addr);
+			const input = ihmiTextbox.querySelector("input"); 
+				if (input) {
+				input.style.backgroundColor = coloR1;
+				input.style.color = coloR2;
+				}
+		}
+    function testGripper(button_ID, operation) {
+         gripper_1(button_ID);
+    }
+    </script>
+  <script>
+var webpage = 'Impaqt_TP_pqStatus';
+var doc = document;
+var init = top.IHMIComponents.cf.initComponents;
+init(doc, 'listSelect', 'ToolFunc', {'designpattern':'touch','horizontal':'true','icon':'true','className':'listtool'});
+init(doc, 'button', 'button_A', {'imageleft':'busy.png','designpattern':'touch','width':'200px','className':'gripButton','height':'140px'});
+init(doc, 'button', 'button_B', {'imageleft':'busy.png','designpattern':'touch','width':'200px','className':'gripButton','height':'140px'});
+init(doc, 'textboxInteger', 'DigitalOutAdr', {'designpattern':'touch','width':'60px','align':'center'});
+init(doc, 'textboxInteger', 'DigitalOutAdr2', {'designpattern':'touch','width':'60px','align':'center'});
+init(doc, 'textboxInteger', 'DigitalOutAdr3', {'designpattern':'touch','width':'60px','align':'center'});
+init(doc, 'textboxInteger', 'DigitalOutAdr4', {'designpattern':'touch','width':'60px','align':'center'});
+</script>
+</body>
+</html>

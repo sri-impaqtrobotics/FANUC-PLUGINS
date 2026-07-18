@@ -1,0 +1,3 @@
+<FanucMenu Name="IMPAQT_PneumagiQ">
+<FanucMenuItem Header="PneumagiQ" Screen="IMPAQT_PneumagiQ/Impaqt_Config.stm" />
+</FanucMenu>

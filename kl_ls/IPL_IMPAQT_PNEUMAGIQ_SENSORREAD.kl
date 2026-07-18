@@ -1,0 +1,229 @@
+PROGRAM IPL_IMPAQT_PNEUMAGIQ_SensorRead
+
+%NOLOCKGROUP
+%NOPAUSE = ERROR + COMMAND + TPENABLE
+%NOABORT = ERROR + COMMAND
+
+%ENVIRONMENT MOTN
+%ENVIRONMENT SYSDEF
+%ENVIRONMENT TLIF
+%ENVIRONMENT PC
+%ENVIRONMENT IOSETUP
+%INCLUDE     etdccopt
+%INCLUDE     klevccdf
+%INCLUDE     kliotyps
+
+
+VAR
+
+ ToolFunction IN CMOS  FROM IPL_IMPAQT_PneumagiQ_Cfg : INTEGER
+  PortSwap1 IN CMOS  FROM IPL_IMPAQT_PneumagiQ_Cfg : INTEGER
+  PortSwap2 IN CMOS  FROM IPL_IMPAQT_PneumagiQ_Cfg : INTEGER
+  CmdValue IN CMOS  FROM IPL_IMPAQT_PneumagiQ_Cfg : INTEGER
+  DigitalOutAdr IN CMOS  FROM IPL_IMPAQT_PneumagiQ_Cfg : INTEGER
+  PQstatus IN CMOS  FROM IPL_IMPAQT_PneumagiQ_Cfg : INTEGER
+  
+
+
+
+  indx	: INTEGER 
+   repeatCnt:	INTEGER;
+  stat         : INTEGER
+  send_data    : ARRAY[255] OF BYTE -- 32767 is max size
+  receive_data : ARRAY[255] OF BYTE -- 32767 is max size
+  crc          : ARRAY[2]   OF BYTE
+  start_add    : INTEGER
+  register_num : INTEGER
+  read_size    : INTEGER
+   reset_ok   : BOOLEAN
+  
+   result : INTEGER -- Input integer
+   bitNumber : INTEGER
+   repet : INTEGER
+   status : INTEGER
+
+
+ROUTINE add_intpc2(out_buffer : ARRAY OF BYTE; dat_index : INTEGER; number : INTEGER)
+FROM IPL_IMPAQT_PNEUMAGIQ_SensorRead
+ROUTINE add_realpc2(out_buffer : ARRAY OF BYTE; dat_index : INTEGER; number : REAL)
+FROM IPL_IMPAQT_PNEUMAGIQ_SensorRead
+
+---------------------------------------------------------
+----------------- MAIN FUNCTION -------------------------
+---------------------------------------------------------
+BEGIN
+
+TLIF_CLEAR_BUFFER(stat)
+ DELAY 1
+ 
+ -- read_size = 16 -- Read size initialised to 0
+ -- stat = 0 -- stat initialised to 0
+  
+  send_data[1] =  1 -- slave address
+  send_data[2] = 4 -- function_code
+
+  start_add = 00000
+  send_data[3] = start_add DIV 256
+  send_data[4] = start_add MOD 256
+
+  send_data[5] = 00
+  send_data[6] = 01
+
+ -- add_intpc2(send_data, 8, 2147483647)
+
+ -- add_realpc2(send_data, 12, 1.5)
+
+	  TLIF_CRC16(send_data, 6, crc,  stat)
+	  send_data[7] = crc[1]
+	  send_data[8] = crc[2]
+   
+   	 FOR repeatCnt = 1 TO 3 DO
+  
+	  TLIF_WRITE(8, send_data, stat)
+  	 DELAY 500
+	  -- receive process
+
+	TLIF_BYTES_AHEAD(read_size)
+
+		 IF read_size = 0 THEN
+				 -- Attempt to reset the error
+				  RESET(reset_ok)
+				  FOR indx = 1 TO 3 DO
+				  	TLIF_BYTES_AHEAD(read_size)
+						  	IF read_size > 0 THEN 
+						  	indx = 3; 
+						       repeatCnt =3;
+						  	ENDIF
+				  	DELAY(100)
+				  ENDFOR
+		  ELSE
+		 	  repeatCnt =3;
+		  ENDIF
+		
+		repeatCnt =repeatCnt+1;
+		
+ENDFOR
+	 
+	 
+	 
+	 IF read_size = 0 THEN
+ 	 POST_ERR(stat, '', 0, 2)  	 
+ 	   WRITE TPERROR('Receive data failed on ToolPort', CR)
+ 	 ABORT
+	 ENDIF
+
+TLIF_READ(1000, read_size, receive_data, stat) 
+IF stat <> 0 THEN 
+POST_ERR(stat, '', 0, 2) 
+ABORT 
+ENDIF 
+
+  TLIF_CRC16(receive_data, read_size - 2, crc, stat)
+  IF stat <> 0 THEN
+    POST_ERR(stat, '', 0, 2)
+    ABORT
+  ENDIF
+
+  IF (crc[1] <> receive_data[read_size - 1]) OR (crc[2] <> receive_data[read_size]) THEN
+    WRITE TPERROR (CHR(cc_clear_win)) -- Clear TP error window
+    WRITE TPERROR('MODBUS receive CRC ERROR ', CR)
+    --             12345678901234567892123456789312345
+    ABORT
+  ENDIF
+
+  IF receive_data[1] <> 1 THEN
+    WRITE TPERROR (CHR(cc_clear_win)) -- Clear TP error window
+    WRITE TPERROR('MODBUS receive address ERROR ', CR)
+    --             12345678901234567892123456789312345
+    ABORT
+  ENDIF
+
+  IF receive_data[2] <> 4 THEN
+    WRITE TPERROR (CHR(cc_clear_win)) -- Clear TP error window
+    WRITE TPERROR('MODBUS receive function code ERROR ', CR)
+    --             12345678901234567892123456789312345
+    ABORT
+  ENDIF
+
+
+  IF receive_data[3] <> 2 THEN
+    WRITE TPERROR (CHR(cc_clear_win)) -- Clear TP error window
+    WRITE TPERROR('MODBUS receive datacount ERROR ', CR)
+    --             12345678901234567892123456789312345
+    ABORT
+  ENDIF
+  
+  result = receive_data[5]
+WRITE('Run....', CR)
+  
+FOR repet =   DigitalOutAdr TO DigitalOutAdr+3 DO
+--	bitNumber =(result AND (1 << repet))
+	
+  	bitNumber = (result MOD 2)
+ 	IF bitNumber = 1 THEN
+  		WRITE('Setting DO[', repet, '] = ON',bitNumber,'*', CR)
+  		DOUT[repet] = ON
+ -- 		SET_PORT_VAL(1,repet, 1,status)
+  
+  	ELSE
+  		WRITE('Setting DO[', repet, '] = OFF',bitNumber,'*',CR)
+  		DOUT[repet] = OFF
+ -- 		SET_PORT_VAL(1,repet, 0,status) -- Turn off digital output DO[i]
+  	ENDIF
+ 	result = result DIV 2 -- Shift the number right by 1 bit
+ ENDFOR
+
+
+  WRITE TPERROR (CHR(cc_clear_win)) -- Clear TP error window
+  WRITE TPERROR('SMAPLE program SUCCESS', CR)
+  --             12345678901234567892123456789312345
+  
+  PQstatus = 1
+  
+END IPL_IMPAQT_PNEUMAGIQ_SensorRead
+
+
+
+---------------------------------------------------------
+ROUTINE add_intpc2
+VAR
+  dat_buffer   : ARRAY[8] OF BYTE
+  local_stat   : INTEGER
+BEGIN
+  ADD_INTPC(dat_buffer, 1, number, local_stat)
+  IF local_stat = 0 THEN
+    out_buffer[dat_index] = dat_buffer[3]
+    out_buffer[dat_index + 1] = dat_buffer[4]
+    out_buffer[dat_index + 2] = dat_buffer[5]
+    out_buffer[dat_index + 3] = dat_buffer[6]
+  ELSE
+    IF local_stat = er_uninitv THEN
+      out_buffer[dat_index] = 127
+      out_buffer[dat_index + 1] = 255
+      out_buffer[dat_index + 2] = 255
+      out_buffer[dat_index + 3] = 255
+    ELSE
+      POST_ERR(local_stat, '', 0, 2)
+      ABORT
+    ENDIF
+  ENDIF
+END add_intpc2
+
+---------------------------------------------------------
+ROUTINE add_realpc2
+VAR
+  dat_buffer   : ARRAY[8] OF BYTE
+  local_stat   : INTEGER
+BEGIN
+  ADD_REALPC(dat_buffer, 1, number, local_stat)
+  IF local_stat = 0 THEN
+    out_buffer[dat_index] = dat_buffer[3]
+    out_buffer[dat_index + 1] = dat_buffer[4]
+    out_buffer[dat_index + 2] = dat_buffer[5]
+    out_buffer[dat_index + 3] = dat_buffer[6]
+  ELSE
+    POST_ERR(local_stat, '', 0, 2)
+    ABORT
+  ENDIF
+END add_realpc2
+

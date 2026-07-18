@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="<!-- #echo var={_CHARSET} -->">
+<link rel="stylesheet" href="/frh/ihmi/ihmicomponentstyl.css" />
+<link rel="stylesheet" type="text/css"
+	href="/frh/ihmi/ihmicomponentfrm.css" />
+<title>Impaqt PneumagiQ Control</title>
+<style type="text/css">
+.titlename {
+	position: fixed;
+	top: 10px;
+}
+.labelTitle {
+	font-size: 22px;
+	text-decoration: underline;
+	margin: 0px 0px 0px 20px;
+	background-color: #e1e7ec;
+	z-index: 10;
+}
+#sampleImageA {
+	position: absolute;
+	top: 90px;
+	left: 560px;
+}
+#sampleImageA img {
+	display: inline-block;
+	vertical-align: top;
+	margin-bottom: 2px; /* optional space between images */
+}
+#sampleImageB {
+	position: absolute;
+	top: 10px;
+	left: 620px;
+}
+#sampleImageC {
+	position: absolute;
+	top: 10px;
+	left: 450px;
+}
+.formLine1 {
+	margin: 30px 0 0 20px;
+	min-width: 650px;
+	font-size: 20px;
+	padding-left: 12px;
+	padding-right: 10px;
+}
+.formLine2 {
+	margin: 20px 0 0 20px;
+	width: 450px;
+	font-size: 20px;
+	padding-left: 12px;
+	padding-right: 10px;
+	margin-left: 30px;
+}
+.content {
+	z-index: 40;
+	position: absolute;
+	height: 100%;
+	width: calc(100% - 9px);
+	top: 0;
+	left: 0;
+	display: inline-block;
+	text-align: left;
+	flex-wrap: wrap;
+	overflow-x: hidden;
+	overflow-y: scroll;
+	user-select: none;
+}
+.gripButton {
+	font-size: 25px;
+	margin-top: 5px;
+	margin-bottom: 5px;
+	margin-right: 0px;
+	margin-left: 0px;
+	letter-spacing: 5px;
+	text-align: center; /* Center text horizontally */
+	justify-content: center;
+	/* Center vertically in flexbox layout (if supported) */
+	align-items: center;
+	display: flex;
+	flex-direction: column; /* Stack image on top, text below */
+	/* Center vertically in flexbox layout (if supported) */
+	align-items: center;
+	display: flex;
+	flex-direction: column; /* Stack image on top, text below */
+	background-color: white;   /* White button background */
+    border: 2px solid black;   /* Black border */
+    color: black;              /* Black text */
+}
+.listtool {
+	width: 500px;
+	height: 80px;
+	display: flex;
+	flex-direction: column;
+}
+.gripButton img {
+	width: 150px;
+	height: auto;
+}
+.buton-row {
+	display: flex;
+	gap: 30px;
+	flex-direction: row;
+	margin-bottom: 30px;
+}
+.statusRow {
+	display: flex;
+	gap: 30px;
+	flex-direction: row;
+	align-items: center;
+}
+</style>
+</head>
+<body>
+<div class="content">
+<div id="labelTitle" class="labelTitle titlename">
+<label id="label1"></label>
+</div>
+<br><br>
+<div id="sampleImageA"><img src="impaqt_product.png" width="208px"></div>
+<div id="sampleImageB"><img src="impaqt_logo.png" width="150px"></div>
+<div id="sampleImageC"><img src="impaqt_pq_logo.png" width="150px"></div>
+<div id="dispToolFunc" class="formLine1">
+<div id="ToolFunc" class="list-select listtool list-select-horizontal">
+    <ul>
+<li class="list-select-option" data-value="1" tabindex="0" ><div class="list-select-option-left"><ins class="list-select-mark ihmicomponent-large-radiomark-off"></ins></div><div class="list-select-option-right">Grip.1</div></li>
+<li class="list-select-option" data-value="2" tabindex="0" ><div class="list-select-option-left"><ins class="list-select-mark ihmicomponent-large-radiomark-off"></ins></div><div class="list-select-option-right">Grip.2</div></li>
+<li class="list-select-option" data-value="3" tabindex="0" ><div class="list-select-option-left"><ins class="list-select-mark ihmicomponent-large-radiomark-off"></ins></div><div class="list-select-option-right">Air 1</div></li>
+<li class="list-select-option" data-value="4" tabindex="0" ><div class="list-select-option-left"><ins class="list-select-mark ihmicomponent-large-radiomark-off"></ins></div><div class="list-select-option-right">Air 2</div></li>
+    </ul>
+    <div class="clearfix hide"></div>
+  </div>
+<div class="buton-row">
+<button id="button_A" class="button gripButton" style="width: 200px;height: 160px;">
+    <img id="button_A.imageleft" src="close1.png" style="vertical-align: middle;"><span id="button_A.text" class="button-text button-text-fixed-width">RELEASE</span><!--
+  --></button>
+<button id="button_B" class="button gripButton" style="width: 200px;height: 160px;">
+    <img id="button_B.imageleft" src="open1.png" style="vertical-align: middle;"><span id="button_B.text" class="button-text button-text-fixed-width">GRIP</span><!--
+  --></button>
+</div>
+<div id="statusFunc1" class="statusRow">
+<label>Port A:- </label>
+<span id="PortSwap1" class="select">
+    <div >
+      <label id="PortSwap1.label" class="select-label"></label>
+      <ul id="PortSwap1.options" class="select-options hide">
+<li class="select-option" data-value="0">
+    <a href="javascript:void(0);">
+      <!--
+      -->Sel<!--
+    --></a>
+  </li>
+<li class="select-option" data-value="1">
+    <a href="javascript:void(0);">
+      <!--
+      -->Direct<!--
+    --></a>
+  </li>
+<li class="select-option" data-value="2">
+    <a href="javascript:void(0);">
+      <!--
+      -->Swap<!--
+    --></a>
+  </li>
+      </ul>
+      <button class="select-button"><ins class="select-arrow"></ins></button>
+    </div>
+  </span>
+<label>Port B:-</label>
+<span id="PortSwap2" class="select">
+    <div >
+      <label id="PortSwap2.label" class="select-label"></label>
+      <ul id="PortSwap2.options" class="select-options hide">
+<li class="select-option" data-value="0">
+    <a href="javascript:void(0);">
+      <!--
+      -->Sel<!--
+    --></a>
+  </li>
+<li class="select-option" data-value="1">
+    <a href="javascript:void(0);">
+      <!--
+      -->Direct<!--
+    --></a>
+  </li>
+<li class="select-option" data-value="2">
+    <a href="javascript:void(0);">
+      <!--
+      -->Swap<!--
+    --></a>
+  </li>
+      </ul>
+      <button class="select-button"><ins class="select-arrow"></ins></button>
+    </div>
+  </span>
+<label>Command:-</label>
+<span id="CmdValue" class="textbox">
+    <input type="text" id="CmdValue.textbox" class="numeric" style="width: 60px;"></input>
+  </span>
+</div>
+<div id="statusFunc" class="statusRow">
+<label>This function is not available in this model.</label>
+</div>
+</div>
+</div>
+<script>
+var karel_name = "IPL_IMPAQT_PneumagiQ_Cfg";
+var toolFunction = 0;
+var operateFlag = 0;
+var cmdValue = 0;
+var portSwap = 0;
+function dropAdvInstData(argStr) {
+			if (argStr.length === 0) {
+				return false;
+			}
+			var params = argStr.split(",");
+			toolFunction = params[0];
+			operateFlag2 = params[1];
+			parent.setInstructionParam(toolFunction + "," + operateFlag2 + ",10,1,'PneumagiQ operation'");
+		}
+function dispAdvInstData(argStr) {
+	if (argStr.length === 0) return false;
+	var params = argStr.split(",");
+	toolFunction = params[0];
+	operateFlag = params[1];
+	document.getElementById("ToolFunc").refresh(null, toolFunction, false);
+	document.getElementById("statusFunc1").style.display = "none";
+	document.getElementById("statusFunc").style.display = "none";
+	if (operateFlag === "1") {
+		document.getElementById("button_B").style.display = "none";
+	} else {
+		document.getElementById("button_A").style.display = "none";
+	}
+	cmdValue = ((Number(toolFunction) - 1) * 2) + Number(operateFlag);
+	top.ihmi_setVar(karel_name, "CmdValue", cmdValue);
+	changeButtonImage(toolFunction);
+	document.getElementById("ToolFunc").disabled = true;
+	document.getElementById("button_A").setCallback(testGripper);
+	document.getElementById("button_B").setCallback(testGripper);
+	top.ihmi_getVar("IPL_IMPAQT_PneumagiQ_Cfg", "PQ_ModelSel",
+			function(prog, varname, type, val) {
+				var modelSel = val;
+				// ?? VALIDATION
+											if (modelSel == "1") {
+												if (toolFunction == "2") {
+													alert("Gripper 2 not available for PQ0");
+													document.getElementById("button_A").style.display = "none";
+													document.getElementById("button_B").style.display = "none";
+													document.getElementById("ToolFunc").style.display = "none";
+													document.getElementById("labelTitle").style.display = "none";
+													document.getElementById("statusFunc").style.display = "block";
+													return;
+												}
+												if (toolFunction == "4") {
+													alert("Air 2 not available for PQ0");
+													document.getElementById("button_A").style.display = "none";
+													document.getElementById("button_B").style.display = "none";
+													document.getElementById("ToolFunc").style.display = "none";
+													document.getElementById("labelTitle").style.display = "none";
+													document.getElementById("statusFunc").style.display = "block";
+													return;
+												}
+											}
+											if (modelSel == "2" || modelSel == "3") {
+												if (toolFunction == "4") {
+													alert("Air 2 not available for this model.");
+													document.getElementById("button_A").style.display = "none";
+													document.getElementById("button_B").style.display = "none";
+													document.getElementById("ToolFunc").style.display = "none";
+													document.getElementById("labelTitle").style.display = "none";
+													document.getElementById("statusFunc").style.display = "block";
+													return;
+												}
+											}
+			});
+	return true;
+}
+function changeButtonImage(value) {
+	if (value == "1") {
+		button_A.children[0].src = "close1.png";
+		button_B.children[0].src = "open1.png";
+		button_A.children[1].innerText = "GRIP";
+		button_B.children[1].innerText = "RELEASE";
+	}
+	else if (value == "2") {
+		button_A.children[0].src = "close2.png";
+		button_B.children[0].src = "open2.png";
+		button_A.children[1].innerText = "GRIP";
+		button_B.children[1].innerText = "RELEASE";
+	}
+	else if (value == "3") {
+		button_A.children[0].src = "airOn.png";
+		button_B.children[0].src = "airOff.png";
+		button_A.children[1].innerText = "AIR 1 ON";
+		button_B.children[1].innerText = "AIR 1 OFF";
+	}
+	else if (value == "4") {
+		button_A.children[0].src = "airOn.png";
+		button_B.children[0].src = "airOff.png";
+		button_A.children[1].innerText = "AIR 2 ON";
+		button_B.children[1].innerText = "AIR 2 OFF";
+	}
+}
+function callCommand(button_ID) {
+	if (toolFunction == "1") {
+		tool_1(button_ID);
+	} else if (toolFunction == "2") {
+		tool_2(button_ID);
+	} else if (toolFunction == "3") {
+		airPurge(button_ID);
+	} else if (toolFunction == "4") {
+		airPurge_2(button_ID);
+	}		
+}
+function testGripper(button_ID) {
+	callCommand(button_ID);
+}
+function tool_1(id) {
+	var req = new XMLHttpRequest();
+	req.open("GET", id=="button_A" ?
+	"/KARELCMD/ipl_impaqt_pneumagiq_grip" :
+	"/KARELCMD/ipl_impaqt_pneumagiq_release", true);
+	req.send();
+}
+function tool_2(id) {
+	var req = new XMLHttpRequest();
+	req.open("GET", id=="button_A" ?
+	"/KARELCMD/ipl_impaqt_pneumagiq_grip2" :
+	"/KARELCMD/ipl_impaqt_pneumagiq_release2", true);
+	req.send();
+}
+function airPurge(id) {
+	var req = new XMLHttpRequest();
+	req.open("GET", id=="button_A" ?
+	"/KARELCMD/ipl_impaqt_pneumagiq_airon" :
+	"/KARELCMD/ipl_impaqt_pneumagiq_airoff", true);
+	req.send();
+}
+function airPurge_2(id) {
+	var req = new XMLHttpRequest();
+	req.open("GET", id=="button_A" ?
+	"/KARELCMD/ipl_impaqt_pneumagiq_airon2" :
+	"/KARELCMD/ipl_impaqt_pneumagiq_airoff2", true);
+	req.send();
+}
+</script>
+<script>
+var webpage = 'Impaqt_TP_pqActuate';
+var doc = document;
+var init = top.IHMIComponents.cf.initComponents;
+init(doc, 'listSelect', 'ToolFunc', {'horizontal':'true','icon':'true','className':'listtool'});
+init(doc, 'button', 'button_A', {'imageleft':'close1.png','width':'200px','className':'gripButton','height':'160px'});
+init(doc, 'button', 'button_B', {'imageleft':'open1.png','width':'200px','className':'gripButton','height':'160px'});
+init(doc, 'select', 'PortSwap1', {});
+init(doc, 'select', 'PortSwap2', {});
+init(doc, 'textboxInteger', 'CmdValue', {'width':'60px'});
+</script>
+</body>
+</html>

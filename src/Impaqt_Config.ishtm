@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>{{Impaqt_dict.h1}}</title>
+<meta charset="<!-- #echo var={_CHARSET} -->">
+<link rel="stylesheet" type="text/css" href="/frh/ihmi/ihmicomponentstyl.css" />
+<link rel="stylesheet" type="text/css" href="/frh/ihmi/ihmicomponentfrm.css" />
+
+<style>
+body { padding-bottom:0px; }
+
+.imageStyle{
+display:flex;
+flex-direction:column;
+align-items:center;
+position:absolute;
+top:40px;
+left:560px;
+}
+
+.content{
+margin-left:50px;
+padding:10px;
+padding-bottom:80px;
+}
+
+.formLine{
+min-width:650px;
+font-size:25px;
+}
+
+.gripperButton{
+font-size:27px;
+margin-bottom:10px;
+margin-right:10px;
+background:white;
+border:2px solid black;
+color:black;
+}
+
+.gripperButton img{ width:150px; }
+
+.status-indicator{
+width:20px;
+height:20px;
+border-radius:50%;
+display:inline-block;
+margin-right:8px;
+}
+
+.status-on{ background:#00cc00; }
+.status-off{ background:#ff3333; }
+
+.modelSelectRow{
+display:flex;
+align-items:center;
+gap:15px;
+margin-bottom:15px;
+}
+
+.modelLabel{
+font-size:20px;
+font-weight:bold;
+}
+
+.modelSelect{
+font-size:18px;
+padding:5px 10px;
+height:35px;
+}
+</style>
+</head>
+
+<body>
+<div class="content">
+
+<div class="imageStyle">
+<img src="impaqt_logo.png" width="150px">
+<img src="PQ0.png" width="208px" id="PQ_Model_Image">
+</div>
+
+<!-- ================= MODEL SELECTION ================= -->
+<div class="modelSelectRow">
+<label class="modelLabel">Select pneumagiQ Model:</label>
+<select id="PQ_Model" class="modelSelect">
+<option value="PQ0">PQ0</option>
+<option value="PQ90">PQ90</option>
+<option value="PQ9020">PQ9020</option>
+<option value="PQ180">PQ180</option>
+</select>
+</div>
+
+<h2>{{Impaqt_dict.h4}}</h2>
+
+<div class="formLine">
+
+<!-- ================= PQ0 ================= -->
+<div id="PQ0_Group">
+<ihmi type="button" id="PQ0_A1" class="gripperButton" imageleft="pq0close1.png"
+designpattern="touch" width="200px" height="160px">
+{{Impaqt_dict.gripper_close_button}}
+</ihmi>
+
+<ihmi type="button" id="PQ0_B1" class="gripperButton" imageleft="pq0open1.png"
+designpattern="touch" width="200px" height="160px">
+{{Impaqt_dict.gripper_open_button}}
+</ihmi>
+<br>
+
+<ihmi type="button" id="PQ0_C1" class="gripperButton" imageleft="pq0airon.png"
+designpattern="touch" width="200px" height="160px">
+{{Impaqt_dict.gripper_airon_button}}
+</ihmi>
+
+<ihmi type="button" id="PQ0_C2" class="gripperButton" imageleft="pq0airoff.png"
+designpattern="touch" width="200px" height="160px">
+{{Impaqt_dict.gripper_airoff_button}}
+</ihmi>
+</div>
+
+<!-- ================= PQ90 / PQ9020 ================= -->
+<div id="PQ90_Group" style="display:none;">
+<ihmi type="button" id="PQ90_A1" class="gripperButton" imageleft="close1.png"
+designpattern="touch" width="200px" height="160px">Grip 1</ihmi>
+
+<ihmi type="button" id="PQ90_B1" class="gripperButton" imageleft="open1.png"
+designpattern="touch" width="200px" height="160px">Release 1</ihmi>
+<br>
+
+<ihmi type="button" id="PQ90_A2" class="gripperButton" imageleft="close2.png"
+designpattern="touch" width="200px" height="160px">Grip 2</ihmi>
+
+<ihmi type="button" id="PQ90_B2" class="gripperButton" imageleft="open2.png"
+designpattern="touch" width="200px" height="160px">Release 2</ihmi>
+<br>
+
+<ihmi type="button" id="PQ90_C1" class="gripperButton" imageleft="airon.png"
+designpattern="touch" width="200px" height="160px">Air On</ihmi>
+
+<ihmi type="button" id="PQ90_C2" class="gripperButton" imageleft="airoff.png"
+designpattern="touch" width="200px" height="160px">Air Off</ihmi>
+</div>
+
+<!-- ================= PQ180 ================= -->
+<div id="PQ180_Group" style="display:none;">
+<ihmi type="button" id="PQ180_A1" class="gripperButton" imageleft="pq180close1.png"
+designpattern="touch" width="200px" height="160px">Grip 1</ihmi>
+
+<ihmi type="button" id="PQ180_B1" class="gripperButton" imageleft="pq180open1.png"
+designpattern="touch" width="200px" height="160px">Release 1</ihmi>
+<br>
+
+<ihmi type="button" id="PQ180_A2" class="gripperButton" imageleft="pq180close2.png"
+designpattern="touch" width="200px" height="160px">Grip 2</ihmi>
+
+<ihmi type="button" id="PQ180_B2" class="gripperButton" imageleft="pq180open2.png"
+designpattern="touch" width="200px" height="160px">Release 2</ihmi>
+<br>
+
+<ihmi type="button" id="PQ180_C1" class="gripperButton" imageleft="air1on.png"
+designpattern="touch" width="200px" height="160px">Air 1 On</ihmi>
+
+<ihmi type="button" id="PQ180_C2" class="gripperButton" imageleft="pq180airoff.png"
+designpattern="touch" width="200px" height="160px">Air 1 Off</ihmi>
+<br>
+
+<ihmi type="button" id="PQ180_C3" class="gripperButton" imageleft="air2on.png"
+designpattern="touch" width="200px" height="160px">Air 2 On</ihmi>
+
+<ihmi type="button" id="PQ180_C4" class="gripperButton" imageleft="pq180airoff.png"
+designpattern="touch" width="200px" height="160px">Air 2 Off</ihmi>
+</div>
+
+<br>
+
+<ihmi type="button" id="Button_D" class="gripperButton"
+designpattern="touch" width="417px" height="90px">Initialise</ihmi>
+
+<div>
+<span id="statusIndicator" class="status-indicator status-off"></span>
+<span id="statusText">Offline</span>
+
+<ihmi type="textboxInteger" designpattern="touch"
+id="PQstatus" units="" inputType="number" width="30px"></ihmi>
+</div>
+
+</div>
+
+<!-- ================= SETTINGS ================= -->
+<div id = "swapSettings" class="liststyle">
+<h2 style="border-top:1px solid black;margin-top:20px;">
+{{Impaqt_dict.settings}}</h2>
+
+<h3>{{Impaqt_dict.toolswap}}</h3>
+<table>
+<tr>
+  <tr>
+							                    <th style="	font-size: 19px; text-align: left;">{{Impaqt_dict.toolswap1}}</th> <!-- Header for the first column -->
+							                    <th style="	font-size: 19px; text-align: left;">{{Impaqt_dict.toolswap2}}</th> <!-- Header for the second column -->
+							                </tr>
+							            </thead>
+							            <tbody>
+												<tr>
+												<td><ihmi type="select" designpattern="touch" id="PortSwap1">
+												<ihmi type="selectOption" value="0">{{Impaqt_dict.gripper_if_select_sel}}</ihmi>
+												<ihmi type="selectOption" value="1">{{Impaqt_dict.gripper_if_select_direct}}</ihmi>
+												<ihmi type="selectOption" value="2">{{Impaqt_dict.gripper_if_select_swap}}</ihmi>
+												</ihmi>
+												</td>
+												<td><ihmi type="select" designpattern="touch" id="PortSwap2">
+												<ihmi type="selectOption" value="0">{{Impaqt_dict.gripper_if_select_sel}}</ihmi>
+												<ihmi type="selectOption" value="1">{{Impaqt_dict.gripper_if_select_direct}}</ihmi>
+												<ihmi type="selectOption" value="2">{{Impaqt_dict.gripper_if_select_swap}}</ihmi>
+												</ihmi>
+												</td>
+												</tr>
+							            </tbody>
+							
+							</table>
+			</div>
+<br>
+
+
+				
+					<h3>{{Impaqt_dict.h3}}</h3>
+					<table>
+						<tr>
+							<th><label for="DigitalOutAdr"
+								class="header">{{Impaqt_dict.gripper_status_di_idx}}</label></th>
+								<td>
+									<label for="DigitalOutAdr" >DO[</label>
+								</td>
+								<td>
+									<ihmi type="textboxInteger" designpattern="touch" id="DigitalOutAdr" units="]"
+									buttons="step" inputType="number" width="60px"></ihmi>
+								</td>
+						</tr>
+					</table>	
+						
+</div>
+
+<script type="text/javascript">
+var karel_name = "IPL_IMPAQT_PneumagiQ_Cfg";
+var pqstatus = "0";
+
+/* ===================== MODEL SWITCH ===================== */
+function applyPQModel(model){
+
+    document.getElementById("PQ0_Group").style.display="none";
+    document.getElementById("PQ90_Group").style.display="none";
+    document.getElementById("PQ180_Group").style.display="none";
+
+    var map={
+        "PQ0":"PQ0.png",
+        "PQ90":"PQ90.png",
+        "PQ9020":"PQ90.png",
+        "PQ180":"PQ180.png"
+    };
+
+    if(model==="PQ0")
+        document.getElementById("PQ0_Group").style.display="block";
+    else if(model==="PQ90"||model==="PQ9020")
+        document.getElementById("PQ90_Group").style.display="block";
+    else if(model==="PQ180")
+        document.getElementById("PQ180_Group").style.display="block";
+
+    document.getElementById("PQ_Model_Image").src=map[model];
+}
+
+/* ===================== MODEL STORE ===================== */
+function storeModel(model){
+    var modelMap={
+        "PQ0":1,
+        "PQ90":2,
+        "PQ9020":3,
+        "PQ180":4
+    };
+    top.ihmi_setVar(karel_name,"PQ_ModelSel",modelMap[model]);
+}
+
+function restoreModel(prog_name,var_name,type_code,valStr){
+
+    var reverseMap={
+        1:"PQ0",
+        2:"PQ90",
+        3:"PQ9020",
+        4:"PQ180"
+    };
+
+    var model=reverseMap[valStr] || "PQ0";
+
+    document.getElementById("PQ_Model").value=model;
+    applyPQModel(model);
+}
+
+/* ===================== ORIGINAL CALLBACKS ===================== */
+
+function setTextCallback(id, type, value) {
+    var var_name = id.split(".");
+    top.ihmi_setVar(karel_name, var_name[0], value);
+}
+
+function setBitCallback(id, type, value) {
+    var var_name = id.split(".");
+    top.ihmi_setVar(karel_name, var_name[0], value);
+    pqstatus = value;
+}
+
+function setSelectCallback(id, type, value) {
+    top.ihmi_setVar(karel_name, id, value);
+}
+
+function initTextElem(prog_name, var_name, type_code, valStr) {
+    document.getElementById(var_name).refresh(valStr, "101", "112", false);
+    document.getElementById(var_name).setCallback(setTextCallback);
+}
+
+function initBitElem(prog_name, var_name, type_code, valStr) {
+    document.getElementById(var_name).refresh(valStr, "0", "112", false);
+    document.getElementById(var_name).setCallback(setBitCallback);
+}
+
+function initSelectElem(prog_name, var_name, type_code, valStr) {
+    document.getElementById(var_name).refresh([], valStr, null, false);
+    document.getElementById(var_name).setCallback(setSelectCallback);
+}
+
+/* ===================== EXECUTION LOGIC ===================== */
+
+function testGripper(gripperId, operation) {
+
+    /* Multi-model ID aliasing */
+
+    if(gripperId == "PQ0_A1") {
+        var prg_req = new XMLHttpRequest();
+        prg_req.open("GET", "/KARELCMD/ipl_impaqt_pneumagiq_grip", true);
+        prg_req.send();
+        onlineIndicator();
+    }
+    else if(gripperId == "PQ90_A1") {
+        var prg_req = new XMLHttpRequest();
+        prg_req.open("GET", "/KARELCMD/ipl_impaqt_pneumagiq_grip", true);
+        prg_req.send();
+        onlineIndicator();
+    }
+    else if(gripperId == "PQ180_A1") {
+        var prg_req = new XMLHttpRequest();
+        prg_req.open("GET", "/KARELCMD/ipl_impaqt_pneumagiq_grip", true);
+        prg_req.send();
+        onlineIndicator();
+    }
+    else if(gripperId == "PQ0_B1") {
+        var prg_req = new XMLHttpRequest();
+        prg_req.open("GET", "/KARELCMD/ipl_impaqt_pneumagiq_release", true);
+        prg_req.send();
+        onlineIndicator();
+    }
+    else if(gripperId == "PQ90_B1") {
+        var prg_req = new XMLHttpRequest();
+        prg_req.open("GET", "/KARELCMD/ipl_impaqt_pneumagiq_release", true);
+        prg_req.send();
+        onlineIndicator();
+    }
+    else if(gripperId == "PQ180_B1") {
+        var prg_req = new XMLHttpRequest();
+        prg_req.open("GET", "/KARELCMD/ipl_impaqt_pneumagiq_release", true);
+        prg_req.send();
+        onlineIndicator();
+    }
+    else if(gripperId == "PQ90_A2") {
+        var prg_req = new XMLHttpRequest();
+        prg_req.open("GET", "/KARELCMD/ipl_impaqt_pneumagiq_grip2", true);
+        prg_req.send();
+        onlineIndicator();
+    }
+    else if(gripperId == "PQ180_A2") {
+        var prg_req = new XMLHttpRequest();
+        prg_req.open("GET", "/KARELCMD/ipl_impaqt_pneumagiq_grip2", true);
+        prg_req.send();
+        onlineIndicator();
+    }
+    else if(gripperId == "PQ90_B2") {
+        var prg_req = new XMLHttpRequest();
+        prg_req.open("GET", "/KARELCMD/ipl_impaqt_pneumagiq_release2", true);
+        prg_req.send();
+        onlineIndicator();
+    }
+    else if(gripperId == "PQ180_B2") {
+        var prg_req = new XMLHttpRequest();
+        prg_req.open("GET", "/KARELCMD/ipl_impaqt_pneumagiq_release2", true);
+        prg_req.send();
+        onlineIndicator();
+    }
+    else if(gripperId == "PQ0_C1") {
+        var prg_req = new XMLHttpRequest();
+        prg_req.open("GET", "/KARELCMD/ipl_impaqt_pneumagiq_airon", true);
+        prg_req.send();
+        onlineIndicator();
+    }
+    else if(gripperId == "PQ90_C1") {
+        var prg_req = new XMLHttpRequest();
+        prg_req.open("GET", "/KARELCMD/ipl_impaqt_pneumagiq_airon", true);
+        prg_req.send();
+        onlineIndicator();
+    }
+    else if(gripperId == "PQ180_C1") {
+        var prg_req = new XMLHttpRequest();
+        prg_req.open("GET", "/KARELCMD/ipl_impaqt_pneumagiq_airon", true);
+        prg_req.send();
+        onlineIndicator();
+    }
+    else if(gripperId == "PQ0_C2") {
+        var prg_req = new XMLHttpRequest();
+        prg_req.open("GET", "/KARELCMD/ipl_impaqt_pneumagiq_airoff", true);
+        prg_req.send();
+        onlineIndicator();
+    }
+    else if(gripperId == "PQ90_C2") {
+        var prg_req = new XMLHttpRequest();
+        prg_req.open("GET", "/KARELCMD/ipl_impaqt_pneumagiq_airoff", true);
+        prg_req.send();
+        onlineIndicator();
+    }
+    else if(gripperId == "PQ180_C2") {
+        var prg_req = new XMLHttpRequest();
+        prg_req.open("GET", "/KARELCMD/ipl_impaqt_pneumagiq_airoff", true);
+        prg_req.send();
+        onlineIndicator();
+    }
+    else if(gripperId == "PQ180_C3") {
+        var prg_req = new XMLHttpRequest();
+        prg_req.open("GET", "/KARELCMD/ipl_impaqt_pneumagiq_airon2", true);
+        prg_req.send();
+        onlineIndicator();
+    }
+    else if(gripperId == "PQ180_C4") {
+        var prg_req = new XMLHttpRequest();
+        prg_req.open("GET", "/KARELCMD/ipl_impaqt_pneumagiq_airoff2", true);
+        prg_req.send();
+        onlineIndicator();
+    }
+    else if(gripperId == "Button_D") {
+        var prg_req = new XMLHttpRequest();
+        prg_req.open("GET", "/KARELCMD/ipl_impaqt_pneumagiq_toolcom", true);
+        prg_req.send();
+        onlineIndicator();
+    }
+
+    function onlineIndicator(){
+        if (pqstatus==="1"){
+            setTimeout(function () {
+                const indicator = document.getElementById('statusIndicator');
+                const text = document.getElementById('statusText');
+                indicator.classList.remove('status-off');
+                indicator.classList.add('status-on');
+                text.textContent = 'Online';
+            }, 3000);
+        }
+    }
+    function onlineIndicatorInst(){
+	if (pqstatus==="1"){
+		const indicator = document.getElementById('statusIndicator');
+		const text = document.getElementById('statusText');
+			indicator.classList.remove('status-off');
+		indicator.classList.add('status-on');
+		text.textContent = 'Online';
+		}
+	}
+}
+
+/* ===================== WINDOW LOAD ===================== */
+
+window.onload = function() {
+
+    /* Restore KAREL variables */
+    top.ihmi_getVar(karel_name, "PortSwap1", initSelectElem);
+    top.ihmi_getVar(karel_name, "PortSwap2", initSelectElem);
+    top.ihmi_getVar(karel_name, "DigitalOutAdr", initTextElem);
+    top.ihmi_getVar(karel_name, "PQstatus", initBitElem);
+
+    /* Restore model */
+    top.ihmi_getVar(karel_name, "PQ_ModelSel", restoreModel);
+
+    /* Button callbacks */
+ 	document.getElementById("PQ0_A1").setCallback(testGripper);
+	document.getElementById("PQ0_B1").setCallback(testGripper);
+	document.getElementById("PQ0_C1").setCallback(testGripper);
+	document.getElementById("PQ0_C2").setCallback(testGripper);
+	
+	document.getElementById("PQ90_A1").setCallback(testGripper);
+	document.getElementById("PQ90_B1").setCallback(testGripper);
+	document.getElementById("PQ90_A2").setCallback(testGripper);
+	document.getElementById("PQ90_B2").setCallback(testGripper);
+	document.getElementById("PQ90_C1").setCallback(testGripper);
+	document.getElementById("PQ90_C2").setCallback(testGripper);
+	
+	document.getElementById("PQ180_A1").setCallback(testGripper);
+	document.getElementById("PQ180_B1").setCallback(testGripper);
+	document.getElementById("PQ180_A2").setCallback(testGripper);
+	document.getElementById("PQ180_B2").setCallback(testGripper);
+	document.getElementById("PQ180_C1").setCallback(testGripper);
+	document.getElementById("PQ180_C2").setCallback(testGripper);
+	document.getElementById("PQ180_C3").setCallback(testGripper);
+	document.getElementById("PQ180_C4").setCallback(testGripper);
+
+	document.getElementById("Button_D").setCallback(testGripper);
+
+    /* Model change event */
+    document.getElementById("PQ_Model")
+    .addEventListener("change",function(){
+        applyPQModel(this.value);
+        storeModel(this.value);
+    });
+
+    /* Hide status elements */
+    document.getElementById("statusIndicator").style.display = "none";
+    document.getElementById("PQstatus").style.display = "none";
+    document.getElementById("statusText").style.display = "none";
+};
+</script>
+</body>
+</html>

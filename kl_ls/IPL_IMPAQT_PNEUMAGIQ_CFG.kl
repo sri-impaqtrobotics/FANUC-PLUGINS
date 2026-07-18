@@ -1,0 +1,37 @@
+--
+--    This material is the joint property of FANUC America Corporation
+--    and FANUC CORPORATION, and must be returned to either FANUC
+--    America Corporation or FANUC CORPORATION immediately upon request.
+--    This material and the information illustrated or contained herein
+--    may not be reproduced, copied, used, or transmitted in whole or in
+--    part in any way without the prior written consent of both FANUC
+--    America Corporation and FANUC CORPORATION.
+--    
+--             All Rights Reserved
+--             Copyright (C) 2020
+--             FANUC America Corporation
+--             FANUC CORPORATION 
+--
+--    Program:
+--      IPL_IMPAQT_PneumagiQ_Cfg.kl
+--    Description:
+--      Sample program to define KAREL variables
+--    
+
+PROGRAM IPL_IMPAQT_PneumagiQ_Cfg
+%NOLOCKGROUP
+
+VAR
+  ToolFunction IN CMOS : INTEGER
+  PortSwap1 IN CMOS : INTEGER
+  PortSwap2 IN CMOS : INTEGER
+  CmdValue IN CMOS : INTEGER
+  DigitalOutAdr IN CMOS : INTEGER
+  PQstatus IN CMOS : INTEGER
+  PQ_ModelSel IN CMOS: INTEGER
+
+BEGIN
+PQstatus = 0
+PQ_ModelSel = 1
+END IPL_IMPAQT_PneumagiQ_Cfg
+
